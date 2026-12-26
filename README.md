@@ -5,7 +5,7 @@ Dashboard visualisasi data satu halaman tentang kunjungan wisatawan mancanegara 
 **Penyusun:** Rizky Perlinta Sembiring  
 **NIM:** 2311102061
 
-**Link deployment:** https://GANTI-DENGAN-LINK-VERCEL
+**Link deployment:** https://dashboard-pariwisata-indonesia-swart.vercel.app
 
 ## Tujuan
 

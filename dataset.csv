@@ -1,0 +1,91 @@
+jenis_data,label,tahun,jumlah_kunjungan
+tren,Kunjungan wisatawan mancanegara,2016,11519275
+tren,Kunjungan wisatawan mancanegara,2017,14039799
+tren,Kunjungan wisatawan mancanegara,2018,15810305
+tren,Kunjungan wisatawan mancanegara,2019,16106954
+tren,Kunjungan wisatawan mancanegara,2020,4052923
+tren,Kunjungan wisatawan mancanegara,2021,1557530
+tren,Kunjungan wisatawan mancanegara,2022,5889031
+tren,Kunjungan wisatawan mancanegara,2023,11677825
+tren,Kunjungan wisatawan mancanegara,2024,13886678
+tren,Kunjungan wisatawan mancanegara,2025,15386646
+gerbang,Bandara Ngurah Rai,2016,4885062
+gerbang,Bandara Soekarno-Hatta,2016,2603195
+gerbang,Pelabuhan Batam,2016,1510203
+gerbang,Pelabuhan Tanjung Uban,2016,308964
+gerbang,Bandara Juanda,2016,231455
+gerbang,Bandara Ngurah Rai,2017,5682248
+gerbang,Bandara Soekarno-Hatta,2017,2749321
+gerbang,Pelabuhan Batam,2017,1564717
+gerbang,Pelabuhan Tanjung Uban,2017,371592
+gerbang,Bandara Juanda,2017,247166
+gerbang,Bandara Ngurah Rai,2018,6025760
+gerbang,Bandara Soekarno-Hatta,2018,2814586
+gerbang,Pelabuhan Batam,2018,1887284
+gerbang,Pelabuhan Tanjung Uban,2018,522399
+gerbang,Bandara Juanda,2018,320529
+gerbang,Bandara Ngurah Rai,2019,6239543
+gerbang,Bandara Soekarno-Hatta,2019,2419196
+gerbang,Pelabuhan Batam,2019,1947943
+gerbang,Pelabuhan Tanjung Uban,2019,634735
+gerbang,Bandara Kualanamu,2019,244530
+gerbang,Bandara Ngurah Rai,2020,1059198
+gerbang,Bandara Soekarno-Hatta,2020,435139
+gerbang,Pelabuhan Batam,2020,295336
+gerbang,Pelabuhan Tanjung Uban,2020,64896
+gerbang,Bandara Kualanamu,2020,41427
+gerbang,Bandara Soekarno-Hatta,2021,119063
+gerbang,Bandara Sam Ratulangi,2021,15239
+gerbang,Pelabuhan Batam,2021,2582
+gerbang,Bandara Sultan Badarudin II,2021,1281
+gerbang,Bandara Juanda,2021,689
+gerbang,Bandara Ngurah Rai,2022,2154045
+gerbang,Bandara Soekarno-Hatta,2022,934661
+gerbang,Pelabuhan Batam,2022,562920
+gerbang,Pelabuhan Tanjung Uban,2022,137529
+gerbang,Bandara Kualanamu,2022,74498
+gerbang,Bandara Ngurah Rai,2023,5248113
+gerbang,Bandara Soekarno-Hatta,2023,1953005
+gerbang,Pelabuhan Batam,2023,1185685
+gerbang,Pelabuhan Tanjung Uban,2023,222118
+gerbang,Bandara Juanda,2023,218458
+gerbang,Bandara Ngurah Rai,2024,6308541
+gerbang,Bandara Soekarno-Hatta,2024,2524253
+gerbang,Pelabuhan Batam,2024,1316219
+gerbang,Bandara Juanda,2024,322045
+gerbang,Bandara Kualanamu,2024,247038
+gerbang,Bandara Ngurah Rai,2025,6907585
+gerbang,Bandara Soekarno-Hatta,2025,2760838
+gerbang,Pelabuhan Batam,2025,1593757
+gerbang,Bandara Juanda,2025,329945
+gerbang,Bandara Kualanamu,2025,289656
+jalur_masuk,Jalur Udara,2016,8555569
+jalur_masuk,Jalur Laut,2016,2628034
+jalur_masuk,Jalur Darat,2016,335672
+jalur_masuk,Jalur Udara,2017,9670655
+jalur_masuk,Jalur Laut,2017,2556703
+jalur_masuk,Jalur Darat,2017,1812441
+jalur_masuk,Jalur Udara,2018,10088781
+jalur_masuk,Jalur Laut,2018,3214420
+jalur_masuk,Jalur Darat,2018,2507104
+jalur_masuk,Jalur Udara,2019,9834706
+jalur_masuk,Jalur Laut,2019,4160632
+jalur_masuk,Jalur Darat,2019,2111616
+jalur_masuk,Jalur Udara,2020,1713572
+jalur_masuk,Jalur Laut,2020,1024601
+jalur_masuk,Jalur Darat,2020,1314750
+jalur_masuk,Jalur Udara,2021,137242
+jalur_masuk,Jalur Laut,2021,415472
+jalur_masuk,Jalur Darat,2021,1004816
+jalur_masuk,Jalur Udara,2022,3296026
+jalur_masuk,Jalur Laut,2022,1726836
+jalur_masuk,Jalur Darat,2022,866169
+jalur_masuk,Jalur Udara,2023,7972651
+jalur_masuk,Jalur Laut,2023,2704377
+jalur_masuk,Jalur Darat,2023,1000797
+jalur_masuk,Jalur Udara,2024,9830550
+jalur_masuk,Jalur Laut,2024,2774905
+jalur_masuk,Jalur Darat,2024,1281223
+jalur_masuk,Jalur Udara,2025,10819291
+jalur_masuk,Jalur Laut,2025,3028546
+jalur_masuk,Jalur Darat,2025,1538809

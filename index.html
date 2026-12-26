@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Dashboard kunjungan wisatawan mancanegara ke Indonesia berdasarkan data BPS periode 2016–2025."
+    />
+    <title>Dashboard Kunjungan Wisatawan Mancanegara ke Indonesia</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
+      defer
+    ></script>
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <nav class="topbar" aria-label="Navigasi dashboard">
+      <div class="container topbar-inner">
+        <a class="brand" href="#">
+          <span class="brand-mark" aria-hidden="true">✈</span>
+          <span>Pariwisata Indonesia</span>
+        </a>
+
+        <div class="topbar-links">
+          <a href="#ringkasan">Ringkasan</a>
+          <a href="#tren">Tren</a>
+          <a href="#gerbang-jalur">Gerbang &amp; Jalur</a>
+          <a href="#temuan">Temuan</a>
+          <a href="#sumber">Sumber</a>
+          <a class="download-button" href="dataset.csv" download>Unduh CSV</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="site-header">
+      <div class="container">
+        <p class="eyebrow">Pariwisata Indonesia</p>
+
+        <h1>Dashboard Kunjungan Wisatawan Mancanegara ke Indonesia</h1>
+
+        <p class="header-description">
+          Dashboard ini menunjukkan pemulihan kunjungan wisatawan mancanegara
+          setelah pandemi, bandara dan pelabuhan tersibuk, serta jalur
+          kedatangan yang paling banyak digunakan selama periode 2016–2025.
+        </p>
+
+        <p class="header-meta">
+          Periode data 2016–2025 &middot; Sumber data: Badan Pusat Statistik
+          (BPS)
+        </p>
+
+        <div class="header-actions">
+          <a class="header-button header-button--primary" href="#tren">
+            Lihat Grafik
+          </a>
+          <a
+            class="header-button header-button--secondary"
+            href="dataset.csv"
+            download
+          >
+            Unduh Dataset
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section
+        class="summary-section"
+        id="ringkasan"
+        aria-label="Ringkasan kunjungan wisatawan mancanegara"
+      >
+        <div class="summary-toolbar">
+          <div>
+            <p class="chart-kicker">Ringkasan Tahunan</p>
+            <h2>Angka Utama per Tahun</h2>
+          </div>
+
+          <label class="year-select-label" for="summaryYearSelect">
+            <span>Tahun Ringkasan</span>
+            <select id="summaryYearSelect" class="year-select">
+              <option value="2016">2016</option>
+              <option value="2017">2017</option>
+              <option value="2018">2018</option>
+              <option value="2019">2019</option>
+              <option value="2020">2020</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2025" selected>2025</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card">
+            <span class="summary-label" id="summaryTotalLabel">
+              Total Kunjungan 2025
+            </span>
+            <strong class="summary-value" id="summaryTotalValue">
+              15,39 juta
+            </strong>
+            <span class="summary-note" id="summaryTotalNote">
+              15.386.646 kunjungan
+            </span>
+          </article>
+
+          <article class="summary-card">
+            <span class="summary-label" id="summaryGrowthLabel">
+              Pertumbuhan 2025
+            </span>
+            <strong class="summary-value" id="summaryGrowthValue">
+              +10,80%
+            </strong>
+            <span class="summary-note" id="summaryGrowthNote">
+              Dibandingkan tahun 2024
+            </span>
+          </article>
+
+          <article class="summary-card">
+            <span class="summary-label" id="summaryGatewayLabel">
+              Bandara Tersibuk
+            </span>
+            <strong
+              class="summary-value summary-value--text"
+              id="summaryGatewayValue"
+            >
+              Ngurah Rai
+            </strong>
+            <span class="summary-note" id="summaryGatewayNote">
+              6.907.585 kunjungan atau 44,89%
+            </span>
+          </article>
+
+          <article class="summary-card">
+            <span class="summary-label">Dibandingkan 2019</span>
+            <strong class="summary-value" id="summaryRecoveryValue">
+              95,53%
+            </strong>
+            <span class="summary-note" id="summaryRecoveryNote">
+              Belum sepenuhnya kembali ke level prapandemi
+            </span>
+          </article>
+        </div>
+      </section>
+
+      <section class="chart-card" id="tren">
+        <div class="chart-heading">
+          <div>
+            <p class="chart-kicker">Line Chart</p>
+            <h2>Tren Kunjungan Wisatawan Mancanegara, 2016–2025</h2>
+          </div>
+          <p>
+            Kunjungan runtuh pada masa pandemi, mencapai titik terendah pada
+            2021, lalu pulih secara bertahap hingga 2025.
+          </p>
+        </div>
+
+        <div
+          class="chart-controls trend-controls"
+          aria-label="Pilihan tampilan tren kunjungan"
+        >
+          <button
+            class="control-button is-active"
+            type="button"
+            data-trend-mode="all"
+          >
+            Semua Tahun
+          </button>
+
+          <label class="year-select-label" for="trendStartYearSelect">
+            <span>Dari</span>
+            <select id="trendStartYearSelect" class="year-select">
+              <option value="2016">2016</option>
+              <option value="2017">2017</option>
+              <option value="2018">2018</option>
+              <option value="2019">2019</option>
+              <option value="2020">2020</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023" selected>2023</option>
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+            </select>
+          </label>
+
+          <label class="year-select-label" for="trendEndYearSelect">
+            <span>Sampai</span>
+            <select id="trendEndYearSelect" class="year-select">
+              <option value="2016">2016</option>
+              <option value="2017">2017</option>
+              <option value="2018">2018</option>
+              <option value="2019">2019</option>
+              <option value="2020">2020</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2025" selected>2025</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="filter-feedback" id="trendFeedback">
+          Menampilkan semua tahun 2016–2025 · Total periode 109,93 juta
+          kunjungan · Puncak pada 2019 · Titik terendah pada 2021
+        </p>
+
+        <div class="chart-wrapper chart-wrapper--line">
+          <canvas
+            id="trendChart"
+            role="img"
+            aria-label="Grafik garis tren kunjungan wisatawan mancanegara ke Indonesia dari 2016 sampai 2025"
+          >
+            Browser Anda tidak mendukung elemen canvas.
+          </canvas>
+        </div>
+
+        <p class="chart-note">
+          Satuan: kunjungan wisatawan mancanegara per tahun.
+        </p>
+      </section>
+
+      <section class="gateway-section" id="gerbang-jalur">
+        <div class="gateway-toolbar">
+          <div>
+            <p class="chart-kicker">Gerbang dan Jalur Kedatangan</p>
+            <h2>Bandara, Pelabuhan, dan Jalur Masuk</h2>
+            <p>
+              Pilih tahun pada masing-masing grafik untuk membandingkan gerbang
+              kedatangan tersibuk dan komposisi jalur udara, laut, serta darat.
+            </p>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <article class="chart-card">
+            <div class="chart-heading chart-heading--stacked">
+              <div>
+                <p class="chart-kicker">Bar Chart</p>
+                <h2>
+                  Lima Bandara dan Pelabuhan Tersibuk,
+                  <span id="entryPointYear">2025</span>
+                </h2>
+              </div>
+              <p id="entryPointDescription">
+                Bandara Ngurah Rai menjadi gerbang kedatangan tersibuk pada 2025
+                dengan 6.907.585 kunjungan atau 44,89% dari total nasional.
+              </p>
+            </div>
+
+            <div
+              class="chart-controls"
+              aria-label="Pilihan tampilan bandara dan pelabuhan tersibuk"
+            >
+              <button
+                class="control-button is-active"
+                type="button"
+                data-bar-mode="count"
+              >
+                Jumlah Kunjungan
+              </button>
+
+              <button
+                class="control-button"
+                type="button"
+                data-bar-mode="percentage"
+              >
+                Persentase Total
+              </button>
+
+              <label
+                class="year-select-label chart-year-label"
+                for="entryPointYearSelect"
+              >
+                <span>Tahun</span>
+                <select id="entryPointYearSelect" class="year-select">
+                  <option value="2016">2016</option>
+                  <option value="2017">2017</option>
+                  <option value="2018">2018</option>
+                  <option value="2019">2019</option>
+                  <option value="2020">2020</option>
+                  <option value="2021">2021</option>
+                  <option value="2022">2022</option>
+                  <option value="2023">2023</option>
+                  <option value="2024">2024</option>
+                  <option value="2025" selected>2025</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="chart-wrapper">
+              <canvas
+                id="entryPointChart"
+                role="img"
+                aria-label="Grafik batang lima bandara dan pelabuhan tersibuk"
+              >
+                Browser Anda tidak mendukung elemen canvas.
+              </canvas>
+            </div>
+
+            <p class="chart-note" id="entryPointNote">
+              Lima gerbang tersibuk menyumbang 77,22% dari total kunjungan
+              wisatawan mancanegara pada 2025.
+            </p>
+          </article>
+
+          <article class="chart-card">
+            <div class="chart-heading chart-heading--stacked">
+              <div>
+                <p class="chart-kicker">Pie Chart</p>
+                <h2>
+                  Kunjungan menurut Jenis Jalur Masuk,
+                  <span id="entryTypeYear">2025</span>
+                </h2>
+              </div>
+              <p id="entryTypeDescription">
+                Jalur Udara menjadi jalur kedatangan terbanyak pada 2025, yaitu
+                70,32% dari total kunjungan.
+              </p>
+            </div>
+
+            <div
+              class="chart-controls"
+              aria-label="Pilihan sorotan jenis jalur masuk"
+            >
+              <button
+                class="control-button is-active"
+                type="button"
+                data-entry-type="all"
+              >
+                Semua
+              </button>
+
+              <button
+                class="control-button"
+                type="button"
+                data-entry-type="air"
+              >
+                Udara
+              </button>
+
+              <button
+                class="control-button"
+                type="button"
+                data-entry-type="sea"
+              >
+                Laut
+              </button>
+
+              <button
+                class="control-button"
+                type="button"
+                data-entry-type="land"
+              >
+                Darat
+              </button>
+
+              <label
+                class="year-select-label chart-year-label"
+                for="entryTypeYearSelect"
+              >
+                <span>Tahun</span>
+                <select id="entryTypeYearSelect" class="year-select">
+                  <option value="2016">2016</option>
+                  <option value="2017">2017</option>
+                  <option value="2018">2018</option>
+                  <option value="2019">2019</option>
+                  <option value="2020">2020</option>
+                  <option value="2021">2021</option>
+                  <option value="2022">2022</option>
+                  <option value="2023">2023</option>
+                  <option value="2024">2024</option>
+                  <option value="2025" selected>2025</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="chart-wrapper">
+              <canvas
+                id="entryTypeChart"
+                role="img"
+                aria-label="Grafik lingkaran kunjungan menurut jenis jalur masuk"
+              >
+                Browser Anda tidak mendukung elemen canvas.
+              </canvas>
+            </div>
+
+            <p class="chart-note" id="entryTypeNote">
+              Jalur laut dan darat mencakup gerbang utama serta perbatasan pada
+              2025.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="insights-card" id="temuan">
+        <div class="section-heading">
+          <div>
+            <p class="chart-kicker">Kesimpulan Data</p>
+            <h2>Temuan Utama</h2>
+          </div>
+          <p>
+            Tiga pola paling penting dari tren kunjungan, gerbang kedatangan,
+            dan jalur masuk wisatawan mancanegara.
+          </p>
+        </div>
+
+        <div class="finding-grid">
+          <article class="finding-card">
+            <span class="finding-number">01</span>
+            <strong>15,39 juta</strong>
+            <h3>Pemulihan hampir tuntas</h3>
+            <p>
+              Kunjungan pada 2025 setara 95,53% dari capaian 2019. Artinya,
+              pariwisata Indonesia sudah sangat dekat dengan level prapandemi,
+              tetapi belum sepenuhnya melampauinya.
+            </p>
+          </article>
+
+          <article class="finding-card">
+            <span class="finding-number">02</span>
+            <strong>44,89%</strong>
+            <h3>Ngurah Rai sangat dominan</h3>
+            <p>
+              Hampir satu dari dua wisatawan mancanegara masuk melalui Bandara
+              Ngurah Rai. Konsentrasi ini menunjukkan peran Bali sebagai gerbang
+              utama pariwisata Indonesia.
+            </p>
+          </article>
+
+          <article class="finding-card">
+            <span class="finding-number">03</span>
+            <strong>70,32%</strong>
+            <h3>Jalur udara menjadi pilihan utama</h3>
+            <p>
+              Jalur udara menampung lebih dari dua pertiga kunjungan, jauh di
+              atas jalur laut sebesar 19,68% dan jalur darat sebesar 10,00%.
+            </p>
+          </article>
+        </div>
+
+        <div class="conclusion-banner">
+          <div>
+            <span>Kesimpulan</span>
+            <strong>Pemulihan kuat, tetapi belum sepenuhnya tuntas.</strong>
+            <p>
+              Kunjungan 2025 hanya terpaut 720.308 kunjungan dari capaian tahun
+              2019.
+            </p>
+          </div>
+
+          <div class="recovery-progress">
+            <div class="recovery-progress-label">
+              <span>2025</span>
+              <strong>95,53%</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span style="width: 95.53%"></span>
+            </div>
+            <small>Target pembanding: capaian 2019 = 100%</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="extra-grid">
+        <article class="info-card">
+          <p class="chart-kicker">Fakta Cepat</p>
+          <h2>Angka Pendukung</h2>
+
+          <div class="fact-list">
+            <div class="fact-item">
+              <strong>1,56 juta</strong>
+              <span>Titik terendah kunjungan pada tahun 2021</span>
+              <div class="fact-progress" aria-hidden="true">
+                <span style="width: 9.7%"></span>
+              </div>
+              <small>9,7% dari capaian 2019</small>
+            </div>
+
+            <div class="fact-item">
+              <strong>9,88×</strong>
+              <span>Kenaikan kunjungan dari tahun 2021 ke 2025</span>
+              <div class="fact-progress" aria-hidden="true">
+                <span style="width: 98.8%"></span>
+              </div>
+              <small>Hampir sepuluh kali lipat</small>
+            </div>
+
+            <div class="fact-item">
+              <strong>77,22%</strong>
+              <span>
+                Kontribusi lima bandara dan pelabuhan tersibuk pada 2025
+              </span>
+              <div class="fact-progress" aria-hidden="true">
+                <span style="width: 77.22%"></span>
+              </div>
+              <small>Dari total kunjungan nasional</small>
+            </div>
+
+            <div class="fact-item">
+              <strong>720.308</strong>
+              <span>Selisih kunjungan tahun 2025 dari capaian 2019</span>
+              <div class="fact-progress" aria-hidden="true">
+                <span style="width: 4.5%"></span>
+              </div>
+              <small>Setara 4,5% dari capaian 2019</small>
+            </div>
+          </div>
+        </article>
+
+        <article class="info-card">
+          <p class="chart-kicker">Cara Menggunakan</p>
+          <h2>Jelajahi Dashboard</h2>
+
+          <ol class="guide-list">
+            <li>
+              Pilih Tahun Ringkasan untuk mengubah angka utama pada empat kartu
+              di bagian atas.
+            </li>
+            <li>
+              Gunakan tombol Semua Tahun untuk melihat tren lengkap, atau pilih
+              rentang tahun melalui dropdown Dari dan Sampai.
+            </li>
+            <li>
+              Pilih tahun pada bar chart dan pie chart secara terpisah untuk
+              membandingkan data antarperiode.
+            </li>
+            <li>
+              Ubah bar chart menjadi persentase untuk melihat kontribusi setiap
+              bandara atau pelabuhan.
+            </li>
+            <li>
+              Tekan tombol Udara, Laut, atau Darat untuk menyorot irisan pie
+              chart.
+            </li>
+            <li>
+              Arahkan kursor atau sentuh grafik untuk melihat nilai lengkapnya.
+            </li>
+          </ol>
+
+          <div class="guide-shortcuts">
+            <a href="#tren">Lihat Tren</a>
+            <a href="#gerbang-jalur">Gerbang &amp; Jalur</a>
+            <a href="#temuan">Temuan</a>
+            <a href="#sumber">Sumber Data</a>
+          </div>
+
+          <a class="back-to-top" href="#">Kembali ke Atas</a>
+        </article>
+      </section>
+
+      <section class="info-card recovery-card">
+        <div class="section-heading">
+          <div>
+            <p class="chart-kicker">Jejak Pemulihan</p>
+            <h2>Dari Puncak, Runtuh, lalu Bangkit Lagi</h2>
+          </div>
+          <p>
+            Panjang batang dibandingkan dengan capaian tertinggi sebelum pandemi
+            pada tahun 2019.
+          </p>
+        </div>
+
+        <div class="recovery-list">
+          <div class="recovery-row">
+            <strong>2019</strong>
+            <div class="recovery-track" aria-hidden="true">
+              <span style="width: 100%"></span>
+            </div>
+            <span>16,11 juta · 100%</span>
+          </div>
+
+          <div class="recovery-row">
+            <strong>2020</strong>
+            <div class="recovery-track" aria-hidden="true">
+              <span class="is-low" style="width: 25.2%"></span>
+            </div>
+            <span>4,05 juta · 25,2%</span>
+          </div>
+
+          <div class="recovery-row">
+            <strong>2021</strong>
+            <div class="recovery-track" aria-hidden="true">
+              <span class="is-lowest" style="width: 9.7%"></span>
+            </div>
+            <span>1,56 juta · 9,7%</span>
+          </div>
+
+          <div class="recovery-row">
+            <strong>2023</strong>
+            <div class="recovery-track" aria-hidden="true">
+              <span style="width: 72.5%"></span>
+            </div>
+            <span>11,68 juta · 72,5%</span>
+          </div>
+
+          <div class="recovery-row">
+            <strong>2025</strong>
+            <div class="recovery-track" aria-hidden="true">
+              <span class="is-current" style="width: 95.5%"></span>
+            </div>
+            <span>15,39 juta · 95,5%</span>
+          </div>
+        </div>
+
+        <p class="chart-note">
+          Tahun 2022 dan 2024 tidak ditampilkan pada ringkasan ini agar
+          perubahan dari masa prapandemi, titik terendah, dan pemulihan terbaru
+          lebih mudah dibandingkan.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="sumber">
+      <div class="container">
+        <p>
+          Sumber: BPS,
+          <em>Statistik Kunjungan Wisatawan Mancanegara</em> beberapa edisi.
+          Data bersumber dari Direktorat Jenderal Imigrasi dan Mobile
+          Positioning Data untuk wilayah perbatasan.
+        </p>
+        <p>Dashboard dibuat dengan HTML, CSS, JavaScript, dan Chart.js.</p>
+      </div>
+    </footer>
+  </body>
+</html>

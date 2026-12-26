@@ -1,160 +1,92 @@
 # Dashboard Kunjungan Wisatawan Mancanegara ke Indonesia
 
-Dashboard visualisasi data berbasis web yang menunjukkan tren kunjungan
-wisatawan mancanegara ke Indonesia, lima pintu masuk tersibuk, dan proporsi
-kunjungan menurut jenis pintu masuk.
+Dashboard visualisasi data satu halaman tentang kunjungan wisatawan mancanegara ke Indonesia periode 2016–2025. Dashboard ini dibuat dengan HTML, CSS, JavaScript, dan Chart.js, dengan tata letak responsif untuk desktop dan smartphone.
 
 **Penyusun:** Rizky Perlinta Sembiring  
 **NIM:** 2311102061
+
+**Link deployment:** https://GANTI-DENGAN-LINK-VERCEL
 
 ## Tujuan
 
 Dashboard ini dibuat untuk membantu pengguna memahami:
 
-1. Perkembangan kunjungan wisatawan mancanegara ke Indonesia pada
-   2016–2025.
-2. Dampak pandemi COVID-19 dan proses pemulihan kunjungan wisatawan
-   mancanegara setelahnya.
-3. Konsentrasi kedatangan wisatawan mancanegara pada pintu masuk utama
-   Indonesia.
-4. Perbandingan jalur kedatangan melalui pintu udara, laut, dan darat
-   pada tahun 2025.
+1. Perkembangan kunjungan wisatawan mancanegara ke Indonesia pada 2016–2025.
+2. Dampak pandemi COVID-19 dan proses pemulihan kunjungan setelahnya.
+3. Konsentrasi kedatangan pada lima bandara dan pelabuhan tersibuk setiap tahun.
+4. Perbandingan kedatangan melalui jalur udara, laut, dan darat setiap tahun.
 
-## Link Deployment
+## Sumber dan Deskripsi Dataset
 
-Dashboard dapat diakses melalui:
+Data yang digunakan berasal dari publikasi resmi Badan Pusat Statistik (BPS), _Statistik Kunjungan Wisatawan Mancanegara_. Dataset ini bukan hasil mengunduh satu file Excel BPS secara langsung. Angka-angka dari beberapa edisi publikasi BPS dipilih, digabungkan, dan disusun ulang ke dalam `dataset.csv` agar dapat dibaca oleh dashboard. File tersebut kemudian dibaca oleh `script.js` menggunakan `fetch`, sehingga angka yang tampil berasal dari file dataset, bukan ditulis langsung di dalam kode JavaScript.
 
-https://GANTI-DENGAN-LINK-VERCEL
+Publikasi BPS yang digunakan memiliki nomor katalog yang sama, yaitu **8401011**, dan ISSN **2085-9309**:
 
-## Teknologi yang Digunakan
+- [_Statistik Kunjungan Wisatawan Mancanegara 2019_](https://www.bps.go.id/id/publication/2020/06/26/94ceb011540bd0cd73e3474c/statistik-kunjungan-wisatawan-mancanegara-2019.html), nomor publikasi **06330.2003**.
+- _Statistik Kunjungan Wisatawan Mancanegara 2021_, nomor publikasi **06300.2206**.
+- [_Statistik Kunjungan Wisatawan Mancanegara 2023_](https://www.bps.go.id/en/publication/2024/04/05/0ba2b8f3f4f15dd18799f0c0/statistik-kunjungan-wisatawan-mancanegara-2023.html), nomor publikasi **06300.24002**.
+- [_Statistik Kunjungan Wisatawan Mancanegara 2024_](https://www.bps.go.id/id/publication/2025/03/20/a85d584df19ea65a5e2b3d0b/international-visitor-arrival-statistics-2024), nomor publikasi **06300.25004**.
+- _Statistik Kunjungan Wisatawan Mancanegara 2025_, nomor publikasi **06300.26004**.
+- Berita Resmi Statistik BPS _Perkembangan Pariwisata Desember 2025_, No. **13/02/Th. XXIX**, 2 Februari 2026, digunakan untuk menyesuaikan rincian perbatasan tahun 2024 dengan total tahunan terbaru.
 
-- HTML untuk struktur halaman.
-- CSS untuk tampilan dan tata letak responsif.
-- JavaScript untuk membaca dataset dan mengaktifkan interaksi.
-- Chart.js untuk membuat line chart, bar chart, dan pie chart.
-- GitHub untuk menyimpan source code.
-- Vercel untuk deployment dashboard.
+Pada edisi terbaru, BPS menjelaskan bahwa data dasarnya berasal dari data administrasi Direktorat Jenderal Imigrasi serta _Mobile Positioning Data_ (MPD) untuk wilayah perbatasan.
 
-## Sumber Dataset
+### Isi Dataset
 
-Data bersumber dari publikasi Badan Pusat Statistik (BPS) berjudul
-_Statistik Kunjungan Wisatawan Mancanegara 2025_.
+File `dataset.csv` memiliki kolom `jenis_data`, `label`, `tahun`, dan `jumlah_kunjungan`, dengan total 90 baris data:
 
-- Nomor katalog: 8401011
-- Nomor publikasi: 06300.26004
-- ISSN: 2085-9309
+- `tren` — 10 baris total kunjungan wisatawan mancanegara per tahun, 2016–2025.
+- `gerbang` — 50 baris lima bandara dan pelabuhan tersibuk pada setiap tahun, 2016–2025.
+- `jalur_masuk` — 30 baris kunjungan menurut jenis jalur masuk (udara, laut, dan darat) pada setiap tahun, 2016–2025.
 
-Publikasi BPS tersebut menggunakan data administrasi Direktorat Jenderal
-Imigrasi, Kementerian Imigrasi dan Pemasyarakatan, serta Mobile Positioning
-Data (MPD) untuk wilayah perbatasan.
+Total kunjungan tercatat 16.106.954 pada 2019, turun menjadi 1.557.530 pada 2021, lalu pulih menjadi 15.386.646 pada 2025 atau sekitar 95,53% dari capaian 2019.
 
-Data yang digunakan pada dashboard disimpan dalam file `dataset.csv`.
-File tersebut merupakan hasil pemilihan dan agregasi data dari publikasi
-BPS agar sesuai dengan kebutuhan visualisasi.
+### Catatan Pengolahan Data
 
-## Deskripsi Dataset
+- Lima gerbang tersibuk dipilih setiap tahun dari data gerbang kedatangan utama BPS. Karena Batam dan Tanjung Uban merupakan pelabuhan, judul visualisasinya menggunakan istilah “bandara dan pelabuhan”, bukan hanya “bandara”.
+- Kunjungan jalur laut dan darat merupakan gabungan gerbang utama dan gerbang perbatasan, sedangkan jalur udara berasal dari gerbang utama.
+- Untuk tahun 2024, rincian jalur laut dan darat menggabungkan data gerbang utama dari publikasi BPS 2024 dengan data perbatasan hasil penyesuaian pada Berita Resmi Statistik Desember 2025. Dengan cara ini, jumlah ketiga jalur sama dengan total kunjungan 2024 sebesar 13.886.678.
+- Persentase, pertumbuhan tahunan, dan perbandingan terhadap tahun 2019 dihitung oleh dashboard dari angka kunjungan pada `dataset.csv`. Pertumbuhan 2025 yang dihitung langsung dari total tahunan adalah 10,80%; ringkasan eksekutif publikasi BPS 2025 menuliskannya sebagai 10,79% karena perbedaan pembulatan.
 
-Dataset memiliki empat kolom:
+## Penjelasan Visualisasi
 
-| Kolom              | Deskripsi                                                |
-| ------------------ | -------------------------------------------------------- |
-| `jenis_data`       | Kelompok data: `tren`, `pintu_masuk`, atau `jenis_pintu` |
-| `label`            | Nama kategori atau pintu masuk                           |
-| `tahun`            | Tahun pencatatan data                                    |
-| `jumlah_kunjungan` | Jumlah kunjungan wisatawan mancanegara                   |
+### Kartu Ringkasan
 
-Dataset terdiri atas:
+Empat kartu ringkasan menampilkan total kunjungan, pertumbuhan dibandingkan tahun sebelumnya, bandara/pelabuhan tersibuk, dan perbandingan terhadap tahun 2019. Tahun yang ditampilkan dapat diganti melalui dropdown **Tahun Ringkasan**, sehingga keempat kartu berubah mengikuti tahun pilihan.
 
-- 10 baris data tren tahunan pada 2016–2025.
-- 5 baris data pintu masuk tersibuk pada 2025.
-- 3 baris data kunjungan menurut jenis pintu masuk pada 2025.
+### Line Chart — Tren Kunjungan 2016–2025
 
-Untuk pie chart, kunjungan melalui pintu laut utama digabungkan dengan
-perbatasan laut. Kunjungan melalui pintu darat utama juga digabungkan
-dengan perbatasan darat. Penggabungan ini dilakukan agar total pintu
-udara, laut, dan darat sama dengan total kunjungan nasional pada 2025,
-yaitu 15.386.646 kunjungan.
+Line chart menunjukkan perubahan total kunjungan wisatawan mancanegara dari tahun ke tahun. Pengguna dapat menampilkan semua tahun atau memilih rentang tahun melalui dropdown **Dari** dan **Sampai**. Grafik ini memperlihatkan penurunan tajam pada masa pandemi dan pemulihan sesudahnya.
 
-## Visualisasi
+### Bar Chart — Lima Bandara dan Pelabuhan Tersibuk
 
-### 1. Line Chart: Tren Kunjungan 2016–2025
+Bar chart menampilkan lima bandara dan pelabuhan dengan kunjungan terbanyak pada tahun pilihan. Tahun bar chart diganti melalui dropdown tersendiri, terpisah dari pie chart. Pada 2025, Ngurah Rai menjadi yang tersibuk dengan 6.907.585 kunjungan, diikuti Soekarno-Hatta dan Batam.
 
-Line chart menunjukkan perubahan jumlah kunjungan wisatawan mancanegara
-dari tahun ke tahun. Visualisasi ini memperlihatkan pertumbuhan sebelum
-pandemi, penurunan tajam pada 2020–2021, dan pemulihan bertahap hingga 2025.
+### Pie Chart — Kunjungan menurut Jenis Jalur Masuk
 
-Pengguna dapat menekan tombol berikut untuk mengubah periode yang
-ditampilkan:
-
-- Semua 2016–2025
-- Prapandemi 2016–2019
-- Pandemi & Pemulihan 2020–2025
-
-### 2. Bar Chart: Lima Pintu Masuk Tersibuk 2025
-
-Bar chart membandingkan jumlah kunjungan melalui Bandara Ngurah Rai,
-Bandara Soekarno-Hatta, Pelabuhan Batam, Bandara Juanda, dan Bandara
-Kualanamu.
-
-Pengguna dapat mengubah tampilan bar chart menjadi:
-
-- Jumlah kunjungan.
-- Persentase dari total kunjungan nasional pada 2025.
-
-Bandara Ngurah Rai merupakan pintu masuk tersibuk dengan 6.907.585
-kunjungan atau 44,89% dari total nasional.
-
-### 3. Pie Chart: Jenis Pintu Masuk 2025
-
-Pie chart menunjukkan proporsi kunjungan wisatawan mancanegara menurut
-jenis pintu masuk:
-
-- Pintu udara: 10.819.291 kunjungan atau 70,32%.
-- Pintu laut: 3.028.546 kunjungan atau 19,68%.
-- Pintu darat: 1.538.809 kunjungan atau 10,00%.
-
-Pengguna dapat menekan tombol Udara, Laut, atau Darat untuk menyorot
-irisan pie chart yang dipilih.
+Pie chart menunjukkan komposisi kunjungan melalui jalur udara, laut, dan darat pada tahun pilihan, dengan dropdown tahun tersendiri. Pada 2025, jalur udara mendominasi dengan 10.819.291 kunjungan (70,32%), diikuti jalur laut 3.028.546 (19,68%) dan jalur darat 1.538.809 (10,00%).
 
 ## Temuan Utama
 
-- Kunjungan wisatawan mancanegara mencapai 15,39 juta pada 2025.
-- Jumlah tersebut meningkat 10,79% dibandingkan tahun 2024.
-- Capaian tahun 2025 setara dengan 95,53% dari jumlah kunjungan pada
-  tahun 2019, sehingga pemulihan belum sepenuhnya kembali ke level
-  prapandemi.
-- Bandara Ngurah Rai menjadi pintu masuk utama dengan kontribusi
-  44,89% dari total kunjungan nasional.
-- Pintu udara mendominasi kedatangan wisatawan mancanegara dengan
-  proporsi 70,32%.
-
-## Struktur Proyek
-
-- `index.html` — struktur dan isi dashboard.
-- `style.css` — tampilan, warna, dan tata letak responsif.
-- `script.js` — pembacaan dataset, pembuatan grafik, dan interaksi tombol.
-- `dataset.csv` — dataset hasil agregasi dari publikasi BPS.
-- `README.md` — dokumentasi proyek.
-
-## Cara Menjalankan Secara Lokal
-
-1. Buka folder proyek menggunakan Visual Studio Code.
-2. Buka file `index.html`.
-3. Klik tombol **Go Live** pada Visual Studio Code.
-4. Dashboard akan terbuka melalui browser.
-
-Dashboard perlu dijalankan melalui Live Server atau layanan hosting seperti
-Vercel karena JavaScript membaca file `dataset.csv`. Membuka `index.html`
-langsung melalui `file://` dapat menyebabkan dataset gagal dimuat akibat
-batasan keamanan browser.
+- Kunjungan wisatawan mancanegara mencapai 15.386.646 pada 2025.
+- Jumlah tersebut setara dengan 95,53% dari capaian tahun 2019, sehingga pemulihan belum sepenuhnya kembali ke level prapandemi.
+- Bandara Ngurah Rai menjadi gerbang tersibuk pada 2025 dengan 6.907.585 kunjungan atau 44,89% dari total nasional.
+- Jalur udara mendominasi kedatangan pada 2025 dengan proporsi 70,32%.
 
 ## Keterbatasan
 
-- Dataset yang digunakan merupakan data agregat, bukan data individu
-  wisatawan.
-- Dashboard hanya menampilkan tren tahunan dan ringkasan pintu masuk
-  tahun 2025.
-- Data tidak diperbarui secara otomatis karena dataset disimpan dalam
-  file `dataset.csv`.
-- Persentase pada bar chart dihitung dari total kunjungan nasional pada
-  tahun 2025.
+- Dataset merupakan data agregat tahunan, bukan data individu wisatawan.
+- Bar chart hanya menampilkan lima gerbang tersibuk setiap tahun, bukan seluruh gerbang kedatangan.
+- Data tidak diperbarui secara otomatis karena dataset disimpan dalam file `dataset.csv`.
+
+## Cara Menjalankan
+
+Buka folder proyek di Visual Studio Code, lalu jalankan `index.html` melalui ekstensi Live Server (tombol **Go Live**). Dashboard juga dapat dibuka langsung melalui link deployment Vercel di atas. Membuka `index.html` langsung dari file explorer tidak disarankan karena `fetch("dataset.csv")` dapat gagal pada protokol `file://`.
+
+## Struktur File
+
+- `index.html` — struktur halaman dashboard.
+- `style.css` — tampilan dan tata letak responsif.
+- `script.js` — pembacaan `dataset.csv` dan pembuatan grafik Chart.js.
+- `dataset.csv` — data kunjungan wisatawan mancanegara dari BPS.
+- `README.md` — dokumentasi proyek ini.
